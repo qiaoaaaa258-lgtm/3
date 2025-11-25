@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>自律计时器</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Quicksand"', '"Noto Sans SC"', 'sans-serif'],
+            },
+            colors: {
+              brand: {
+                50: '#FDF2F4', // Very light tint for backgrounds (derived)
+                100: '#e7b4cc', // Palette 5
+                200: '#dd8698', // Palette 4
+                300: '#d95873', // Palette 3
+                400: '#cd3c58', // Palette 2
+                500: '#bc0f2c', // Palette 1 (Main Deep Red)
+                600: '#940b22', // Darker shade
+                accent: '#f07e5a', // Palette 6 (Orange/Gold)
+              },
+              neutral: {
+                text: '#5A1A24', // Deep brownish red for text
+                sub: '#9E6B73',
+              },
+              bg: '#FFFCFD', // Paper white
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.6s ease-out',
+              'fade-in-up': 'fadeInUp 0.6s ease-out',
+              'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'spin-slow': 'spin 60s linear infinite',
+              'breathe': 'breathe 10s ease-in-out infinite',
+              'float-up': 'floatUp 8s linear infinite',
+              'float-cycle': 'floatCycle 20s ease-in-out infinite alternate',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              fadeInUp: {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              breathe: {
+                '0%, 100%': { transform: 'scale(1)' },
+                '50%': { transform: 'scale(1.15)' },
+              },
+              floatUp: {
+                '0%': { transform: 'translateY(120%) scale(0)', opacity: '0' },
+                '20%': { opacity: '0.8' },
+                '80%': { opacity: '0.6' },
+                '100%': { transform: 'translateY(-120%) scale(1.5)', opacity: '0' },
+              },
+              floatCycle: {
+                '0%': { transform: 'translateY(160px) scale(0.9)', opacity: '0.3' },
+                '50%': { opacity: '1', transform: 'scale(1.1)' },
+                '100%': { transform: 'translateY(-160px) scale(0.9)', opacity: '0.3' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      html {
+        font-size: 15px;
+      }
+      body {
+        font-family: '"Quicksand"', '"Noto Sans SC"', sans-serif;
+        background-color: #FFFCFD;
+        -webkit-font-smoothing: antialiased;
+        color: #5A1A24;
+      }
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background-color: #e7b4cc;
+        border-radius: 20px;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react-dom": "https://aistudiocdn.com/react-dom@^19.2.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+    "uuid": "https://aistudiocdn.com/uuid@^13.0.0",
+    "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@2.39.7"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
